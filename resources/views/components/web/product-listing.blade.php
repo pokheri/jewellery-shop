@@ -113,7 +113,7 @@
 @endphp
 
 <div class="min-h-screen bg-gray-50">
-    <div class="container mx-auto px-4 py-6 md:py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
         <!-- Page Header -->
         <div class="mb-6 md:mb-8">
             <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Jewellery Collection</h1>
@@ -122,7 +122,7 @@
 
         <div class="flex flex-col lg:flex-row gap-6">
             <!-- Desktop Filters (≥1024px) -->
-            <div class="hidden lg:block w-64 flex-shrink-0">
+            <div class="hidden lg:block w-64 shrink-0">
                 <div class="bg-white rounded-lg shadow-sm p-6 sticky top-6">
                     <!-- Filter Header -->
                     <div class="flex items-center justify-between mb-6">
@@ -246,7 +246,7 @@
                         <div
                             class="bg-white rounded-lg shadow-sm overflow-hidden group hover:shadow-md transition-all duration-300 border border-gray-100 h-full flex flex-col">
                             <!-- Product Image -->
-                            <div class="relative overflow-hidden flex-shrink-0">
+                            <div class="relative overflow-hidden shrink-0">
                                 <img src="{{ $product->image }}" alt="{{ $product->name }}"
                                     class="w-full h-48 sm:h-56 object-cover group-hover:scale-105 transition-transform duration-500">
 
@@ -261,14 +261,7 @@
                                     @endif
 
                                     <!-- Wishlist Button -->
-                                    <button class="bg-white rounded-full p-1.5 shadow-sm hover:shadow-md">
-                                        <svg class="w-4 h-4 text-gray-600 hover:text-red-500" fill="none"
-                                            stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
-                                            </path>
-                                        </svg>
-                                    </button>
+                                    <x-icon.product-wish-icon />
                                 </div>
                             </div>
 
@@ -317,14 +310,7 @@
                                     </div>
 
                                     <!-- Add to Cart Button -->
-                                    <button
-                                        class="bg-amber-600 hover:bg-amber-700 text-white p-1.5 rounded-lg transition-colors">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor"
-                                            viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                        </svg>
-                                    </button>
+                                    <x-ui.add-to-cart-btn />
                                 </div>
                             </div>
                         </div>

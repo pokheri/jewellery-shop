@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Royal Gold Jewels - Header</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @vite('resources/css/product-card.css')
+    {{-- @vite('resources/css/product-card.css') --}}
+
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
@@ -77,38 +79,38 @@
     <x-web.header />
     <!-- Page Content (for demonstration) -->
     <main class="pt-20">
-        {{-- <x-web.slider /> --}}
+        <x-web.slider />
 
-        {{-- <x-web.product-category /> --}}
-        {{-- <x-web.best-seller /> --}}
+        <x-web.product-category />
+        <x-web.best-seller />
         {{-- Rings section  --}}
-        {{-- <x-web.product-section title="Exquisite Rings Collection" bgColor="white"
-            subtitle="Discover our finest selection of handcrafted rings " buttonText="View all Rings" /> --}}
+        <x-web.product-section title="Exquisite Rings Collection" bgColor="white"
+            subtitle="Discover our finest selection of handcrafted rings " buttonText="View all Rings" />
 
         {{-- Rings section  --}}
-        {{-- <x-web.product-section title="Exquisite Necklace Collection" bgColor="gray-50"
+        <x-web.product-section title="Exquisite Necklace Collection" bgColor="gray-50"
             subtitle="Add a touch of sophistication to your ensemble" buttonText="View all Necklace" />
 
 
         <x-web.product-section title="Sparkling Earrings for Every Style" bgColor="white"
-            subtitle="Light up your look with our earring collection" buttonText="View all Earrings" /> --}}
+            subtitle="Light up your look with our earring collection" buttonText="View all Earrings" />
 
 
-
-        {{-- <x-web.product-detail /> --}}
+        <x-web.product-detail />
         {{-- Rings section  --}}
-        {{-- <x-web.product-section title="Luxury Bracelet Collection" bgColor="gray-50"
-            subtitle="From delicate chains to bold cuffs" buttonText="View all Bracelet" /> --}}
+        <x-web.product-section title="Luxury Bracelet Collection" bgColor="gray-50"
+            subtitle="From delicate chains to bold cuffs" buttonText="View all Bracelet" />
 
 
-        {{-- <x-web.about-us />
-        <x-web.product-listing /> --}}
+        <x-web.about-us />
+        <x-web.product-listing />
 
-        {{-- <x-web.wishlist /> --}}
-        {{-- <x-web.cart /> --}}
+        <x-web.wishlist />
+        <x-web.cart />
 
-        {{-- <x-web.footer />  --}}
+
         <x-web.profile />
+        <x-web.footer />
     </main>
 
 

@@ -6,7 +6,7 @@
             <img src="{{ $imageUrl }}" alt="{{ $alternative }}"
                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
         </div>
-        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent py-2 sm:py-3 px-2">
+        <div class="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/70 to-transparent py-2 sm:py-3 px-2">
             <h3 class="text-white text-center font-medium text-xs sm:text-sm md:text-base lg:text-lg">
                 {{ $slot }}</h3>
         </div>

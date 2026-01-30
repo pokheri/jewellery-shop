@@ -16,11 +16,11 @@
                 {{-- Product Items Loop --}}
 
                 @for ($i = 0; $i < 10; $i++)
-                    <div class="w-1/2 sm:w-1/3 md:w-1/3 lg:w-1/4 flex-shrink-0 px-1.5 sm:px-2">
+                    <div class="w-1/2 sm:w-1/3 md:w-1/3 lg:w-1/4 shrink-0 px-1.5 sm:px-2">
                         <div
                             class="bg-white rounded-lg sm:rounded-xl shadow-sm overflow-hidden group hover:shadow-md transition-all duration-300 border border-gray-100 h-full flex flex-col mx-0.5">
                             {{-- Product Image --}}
-                            <div class="relative overflow-hidden flex-shrink-0">
+                            <div class="relative overflow-hidden shrink-0">
                                 <img src="{{ asset('images/banners/earing.jpeg') }}" alt="Gold Diamond Ring"
                                     class="w-full h-36 sm:h-40 md:h-44 lg:h-48 object-cover group-hover:scale-105 transition-transform duration-500">
 

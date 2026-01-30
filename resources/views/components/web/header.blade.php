@@ -1,6 +1,6 @@
   <header class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm">
 
-      <div class="container mx-auto px-4 lg:px-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <!-- Desktop Layout - Equal Spacing Between Logo, Navigation, and Actions -->
           <div class="hidden lg:flex items-center justify-between py-4">
               <!-- Logo Section - Left -->
@@ -222,7 +222,7 @@
               <div class="flex items-center justify-between p-4 border-b">
                   <div class="flex items-center">
                       <div
-                          class="w-8 h-8 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 flex items-center justify-center">
+                          class="w-8 h-8 rounded-full bg-linear-to-r from-amber-400 to-yellow-500 flex items-center justify-center">
                           <i class="fas fa-gem text-white text-sm"></i>
                       </div>
                       <span class="ml-2 text-xl luxury-font font-bold">Menu</span>

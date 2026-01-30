@@ -14,53 +14,25 @@
             <div id="hero-slider" class="flex will-change-transform transition-transform duration-700 ease-in-out">
 
                 {{-- Slide 1 --}}
-                <div class="w-full flex-shrink-0 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[500px] xl:h-[550px] relative">
-                    <div class="absolute inset-0 overflow-hidden">
-                        <img src="{{ asset('images/banners/banner1.webp') }}"
-                            class="w-full h-full object-fill min-w-full min-h-full" alt="Gold Jewelry">
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40"></div>
-                </div>
-
+                <x-ui.slide href="#" imagePath="{{ asset('images/banners/banner1.webp') }}" />
                 {{-- Slide 2 --}}
-                <div
-                    class="w-full flex-shrink-0 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[500px] xl:h-[550px] relative">
-                    <div class="absolute inset-0 overflow-hidden">
-                        <img src="{{ asset('images/banners/banner2.webp') }}"
-                            class="w-full h-full object-fill min-w-full min-h-full" alt="Diamond Jewelry">
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40"></div>
-                </div>
+                <x-ui.slide href="#" imagePath="{{ asset('images/banners/banner2.webp') }}" />
 
                 {{-- Slide 3 --}}
-                <div
-                    class="w-full flex-shrink-0 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[500px] xl:h-[550px] relative">
-                    <div class="absolute inset-0 overflow-hidden">
-                        <img src="{{ asset('images/banners/lower.png') }}"
-                            class="w-full h-full object-fill min-w-full min-h-full" alt="Bridal Jewelry">
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40"></div>
-                </div>
-
+                <x-ui.slide href="#" imagePath="{{ asset('images/banners/lower.png') }}" />
             </div>
 
             {{-- Dots --}}
             <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-                <button class="dot w-2.5 h-2.5 rounded-full bg-white/50" data-i="0"></button>
-                <button class="dot w-2.5 h-2.5 rounded-full bg-white/50" data-i="1"></button>
-                <button class="dot w-2.5 h-2.5 rounded-full bg-white/50" data-i="2"></button>
+                @for ($i = 0; $i < 3; $i++)
+                    <button class="dot w-2.5 h-2.5 rounded-full bg-white/50" data-i="{{ $i }}"></button>
+                @endfor
             </div>
 
             {{-- Arrows --}}
-            <button
-                class="prev absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center z-20">
-                ‹
-            </button>
+            <x-ui.slide-btn prev />
+            <x-ui.slide-btn />
 
-            <button
-                class="next absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center z-20">
-                ›
-            </button>
 
         </div>
     </div>

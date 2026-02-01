@@ -51,23 +51,7 @@
         <div class="bg-white rounded-2xl overflow-hidden card-shadow grid grid-cols-1 sm:grid-cols-2">
 
             <!-- LEFT PANEL (auto hidden on mobile) -->
-            <div class="hidden sm:flex bg-gray-50 p-10 items-center justify-center text-center">
-                <div>
-                    <h1 class="text-4xl mb-6 heading-font">
-                        Create Your<br>
-                        <span class="gold-text">Jewellery</span><br>
-                        Account
-                    </h1>
-
-                    <p class="text-gray-700 text-4xl leading-tight subtext-font">
-                        Save favourites, track orders,<br>
-                        and enjoy a seamless<br>
-                        shopping experience.
-                    </p>
-
-                </div>
-            </div>
-
+            <x-auth.text-info :is_login="false" />
             <!-- FORM -->
             <div class="p-8 sm:p-10">
                 <div class="mb-8">

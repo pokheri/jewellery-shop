@@ -306,140 +306,139 @@
     </div>
 </header>
 
-@push('scripts')
-    <script>
-        // Mobile Menu
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const menuOverlay = document.getElementById('menu-overlay');
 
-        function toggleMobileMenu(show) {
-            if (show) {
-                mobileMenu.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-                document.body.style.position = 'fixed';
-            } else {
-                mobileMenu.classList.add('hidden');
-                document.body.style.overflow = '';
-                document.body.style.position = '';
+<script>
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const menuOverlay = document.getElementById('menu-overlay');
+
+    function toggleMobileMenu(show) {
+        if (show) {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+        } else {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+        }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(true));
+    closeMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+    menuOverlay.addEventListener('click', () => toggleMobileMenu(false));
+
+    // Desktop Auth Dropdown
+    const userAccountBtn = document.getElementById('user-account-btn');
+    const authDropdown = document.getElementById('auth-dropdown');
+
+    if (userAccountBtn && authDropdown) {
+        userAccountBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            authDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!userAccountBtn.contains(e.target) && !authDropdown.contains(e.target)) {
+                authDropdown.classList.add('hidden');
             }
-        }
-
-        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(true));
-        closeMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
-        menuOverlay.addEventListener('click', () => toggleMobileMenu(false));
-
-        // Desktop Auth Dropdown
-        const userAccountBtn = document.getElementById('user-account-btn');
-        const authDropdown = document.getElementById('auth-dropdown');
-
-        if (userAccountBtn && authDropdown) {
-            userAccountBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                authDropdown.classList.toggle('hidden');
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!userAccountBtn.contains(e.target) && !authDropdown.contains(e.target)) {
-                    authDropdown.classList.add('hidden');
-                }
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !authDropdown.classList.contains('hidden')) {
-                    authDropdown.classList.add('hidden');
-                }
-            });
-        }
-
-        // Mobile Search
-        const mobileSearchBtn = document.getElementById('mobile-search-btn');
-        const mobileSearchBar = document.getElementById('mobile-search-bar');
-        const mobileSearchClose = document.getElementById('mobile-search-close');
-        const mobileSearchInput = document.getElementById('mobile-search-input');
-        const mobileSearchSuggestions = document.getElementById('mobile-search-suggestions');
-
-        // Show search bar when clicking search icon
-        mobileSearchBtn.addEventListener('click', () => {
-            mobileSearchBar.classList.remove('hidden');
-            // DO NOT focus automatically - let user click the input
         });
 
-        // Close search bar when clicking X button
-        mobileSearchClose.addEventListener('click', () => {
-            mobileSearchBar.classList.add('hidden');
-            mobileSearchInput.value = '';
-            hideSuggestions(mobileSearchSuggestions);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !authDropdown.classList.contains('hidden')) {
+                authDropdown.classList.add('hidden');
+            }
         });
+    }
 
-        // Search Suggestions Functionality
-        const desktopSearchInput = document.getElementById('desktop-search-input');
-        const desktopSearchSuggestions = document.getElementById('desktop-search-suggestions');
+    // Mobile Search
+    const mobileSearchBtn = document.getElementById('mobile-search-btn');
+    const mobileSearchBar = document.getElementById('mobile-search-bar');
+    const mobileSearchClose = document.getElementById('mobile-search-close');
+    const mobileSearchInput = document.getElementById('mobile-search-input');
+    const mobileSearchSuggestions = document.getElementById('mobile-search-suggestions');
 
-        function showSuggestions(suggestions) {
-            if (suggestions) suggestions.classList.remove('hidden');
-        }
+    // Show search bar when clicking search icon
+    mobileSearchBtn.addEventListener('click', () => {
+        mobileSearchBar.classList.remove('hidden');
+        // DO NOT focus automatically - let user click the input
+    });
 
-        function hideSuggestions(suggestions) {
-            if (suggestions) setTimeout(() => suggestions.classList.add('hidden'), 200);
-        }
+    // Close search bar when clicking X button
+    mobileSearchClose.addEventListener('click', () => {
+        mobileSearchBar.classList.add('hidden');
+        mobileSearchInput.value = '';
+        hideSuggestions(mobileSearchSuggestions);
+    });
 
-        // Desktop search events - Show suggestions only when input is focused/typed in
-        if (desktopSearchInput) {
-            desktopSearchInput.addEventListener('focus', () => showSuggestions(desktopSearchSuggestions));
-            desktopSearchInput.addEventListener('blur', () => hideSuggestions(desktopSearchSuggestions));
-            desktopSearchInput.addEventListener('input', (e) => {
-                if (e.target.value.trim() !== '') {
-                    showSuggestions(desktopSearchSuggestions);
-                } else {
-                    hideSuggestions(desktopSearchSuggestions);
-                }
-            });
-        }
+    // Search Suggestions Functionality
+    const desktopSearchInput = document.getElementById('desktop-search-input');
+    const desktopSearchSuggestions = document.getElementById('desktop-search-suggestions');
 
-        // Mobile search events - Show suggestions ONLY when input is focused/typed in
-        if (mobileSearchInput) {
-            mobileSearchInput.addEventListener('focus', () => showSuggestions(mobileSearchSuggestions));
-            mobileSearchInput.addEventListener('blur', () => hideSuggestions(mobileSearchSuggestions));
-            mobileSearchInput.addEventListener('input', (e) => {
-                if (e.target.value.trim() !== '') {
-                    showSuggestions(mobileSearchSuggestions);
-                } else {
-                    hideSuggestions(mobileSearchSuggestions);
-                }
-            });
-        }
+    function showSuggestions(suggestions) {
+        if (suggestions) suggestions.classList.remove('hidden');
+    }
 
-        // Close search suggestions when clicking outside
-        document.addEventListener('click', function(event) {
-            const isDesktopSearch = desktopSearchInput && desktopSearchInput.contains(event.target);
-            const isMobileSearch = mobileSearchInput && mobileSearchInput.contains(event.target);
-            const isDesktopSuggestions = desktopSearchSuggestions && desktopSearchSuggestions.contains(event
-                .target);
-            const isMobileSuggestions = mobileSearchSuggestions && mobileSearchSuggestions.contains(event.target);
+    function hideSuggestions(suggestions) {
+        if (suggestions) setTimeout(() => suggestions.classList.add('hidden'), 200);
+    }
 
-            if (!isDesktopSearch && !isDesktopSuggestions) {
+    // Desktop search events - Show suggestions only when input is focused/typed in
+    if (desktopSearchInput) {
+        desktopSearchInput.addEventListener('focus', () => showSuggestions(desktopSearchSuggestions));
+        desktopSearchInput.addEventListener('blur', () => hideSuggestions(desktopSearchSuggestions));
+        desktopSearchInput.addEventListener('input', (e) => {
+            if (e.target.value.trim() !== '') {
+                showSuggestions(desktopSearchSuggestions);
+            } else {
                 hideSuggestions(desktopSearchSuggestions);
             }
+        });
+    }
 
-            if (!isMobileSearch && !isMobileSuggestions) {
+    // Mobile search events - Show suggestions ONLY when input is focused/typed in
+    if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('focus', () => showSuggestions(mobileSearchSuggestions));
+        mobileSearchInput.addEventListener('blur', () => hideSuggestions(mobileSearchSuggestions));
+        mobileSearchInput.addEventListener('input', (e) => {
+            if (e.target.value.trim() !== '') {
+                showSuggestions(mobileSearchSuggestions);
+            } else {
                 hideSuggestions(mobileSearchSuggestions);
             }
         });
+    }
 
-        // Escape key to close everything
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (mobileSearchBar && !mobileSearchBar.classList.contains('hidden')) {
-                    mobileSearchBar.classList.add('hidden');
-                    mobileSearchInput.value = '';
-                    hideSuggestions(mobileSearchSuggestions);
-                }
-                if (authDropdown && !authDropdown.classList.contains('hidden')) {
-                    authDropdown.classList.add('hidden');
-                }
+    // Close search suggestions when clicking outside
+    document.addEventListener('click', function(event) {
+        const isDesktopSearch = desktopSearchInput && desktopSearchInput.contains(event.target);
+        const isMobileSearch = mobileSearchInput && mobileSearchInput.contains(event.target);
+        const isDesktopSuggestions = desktopSearchSuggestions && desktopSearchSuggestions.contains(event
+            .target);
+        const isMobileSuggestions = mobileSearchSuggestions && mobileSearchSuggestions.contains(event.target);
+
+        if (!isDesktopSearch && !isDesktopSuggestions) {
+            hideSuggestions(desktopSearchSuggestions);
+        }
+
+        if (!isMobileSearch && !isMobileSuggestions) {
+            hideSuggestions(mobileSearchSuggestions);
+        }
+    });
+
+    // Escape key to close everything
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (mobileSearchBar && !mobileSearchBar.classList.contains('hidden')) {
+                mobileSearchBar.classList.add('hidden');
+                mobileSearchInput.value = '';
+                hideSuggestions(mobileSearchSuggestions);
             }
-        });
-    </script>
-@endpush
+            if (authDropdown && !authDropdown.classList.contains('hidden')) {
+                authDropdown.classList.add('hidden');
+            }
+        }
+    });
+</script>

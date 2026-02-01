@@ -21,50 +21,49 @@
 </section>
 
 {{-- CSS for Product Cards --}}
-@push('styles')
-    <style>
-        /* Luxury Font for heading */
-        .luxury-font {
-            font-family: 'Playfair Display', serif;
-            letter-spacing: 0.5px;
+
+<style>
+    /* Luxury Font for heading */
+    .luxury-font {
+        font-family: 'Playfair Display', serif;
+        letter-spacing: 0.5px;
+    }
+
+    /* Line clamp for titles */
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Optimizations for small screens */
+    @media (max-width: 639px) {
+        .h-40 {
+            height: 10rem;
         }
 
-        /* Line clamp for titles */
-        .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        .gap-3 {
+            gap: 0.75rem;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .h-40 {
+            height: 9rem !important;
         }
 
-        /* Optimizations for small screens */
-        @media (max-width: 639px) {
-            .h-40 {
-                height: 10rem;
-            }
-
-            .gap-3 {
-                gap: 0.75rem;
-            }
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+    }
 
-        @media (max-width: 400px) {
-            .h-40 {
-                height: 9rem !important;
-            }
+    /* Hover effects */
+    .group:hover .group-hover\:scale-105 {
+        transform: scale(1.05);
+    }
 
-            .grid-cols-2 {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        /* Hover effects */
-        .group:hover .group-hover\:scale-105 {
-            transform: scale(1.05);
-        }
-
-        .group:hover .group-hover\:shadow-md {
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-    </style>
-@endpush
+    .group:hover .group-hover\:shadow-md {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+</style>

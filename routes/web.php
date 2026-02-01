@@ -5,30 +5,31 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('layouts.base');
-});
-
-
-Route::view('/login', 'auth.login')->name('login');
-Route::view('/register', 'auth.register')->name('register');
-Route::view('/test', 'auth.register-real');
-
-
-Route::view('/one', 'auth.authentication-base');
+})->name('home');
 
 
 
-Route::get('/test', function () {
 
-    $response = Http::withHeaders([
-        'apikey' => config('services.supabase.anon_key'),
-        'Authorization' => 'Bearer ' . config('services.supabase.anon_key'),
-    ])->get(
-        config('services.supabase.url') . '/rest/v1/test_connection'
-    );
 
-    return response()->json([
-        'status' => $response->status(),
-        'data' => $response->json(),
-        'raw' => $response->body(),
-    ]);
-});
+Route::view('/login', 'pages.auth.login')->name('login');
+Route::view('/register', 'pages.auth.register')->name('register');
+
+
+
+// Route::view('/one', 'auth.authentication-base');
+
+// Route::get('/test', function () {
+
+//     $response = Http::withHeaders([
+//         'apikey' => config('services.supabase.anon_key'),
+//         'Authorization' => 'Bearer ' . config('services.supabase.anon_key'),
+//     ])->get(
+//         config('services.supabase.url') . '/rest/v1/test_connection'
+//     );
+
+//     return response()->json([
+//         'status' => $response->status(),
+//         'data' => $response->json(),
+//         'raw' => $response->body(),
+//     ]);
+// });

@@ -458,296 +458,293 @@
     </div>
 </div>
 
-@push('scripts')
-    <script>
-        // Initialize cart data from PHP
-        let cartData = {!! json_encode(array_column($cartItems, null, 'id')) !!};
 
-        // Get item details from cartData
-        function getItemDetails(productId) {
-            return cartData[productId];
-        }
+<script>
+    // Initialize cart data from PHP
+    let cartData = {!! json_encode(array_column($cartItems, null, 'id')) !!};
 
-        // Update item total display
-        function updateItemTotal(productId) {
-            const item = getItemDetails(productId);
-            if (!item) return;
+    // Get item details from cartData
+    function getItemDetails(productId) {
+        return cartData[productId];
+    }
 
-            const total = item.price * item.quantity;
-            const totalElements = document.querySelectorAll(`.quantity-total[data-product="${productId}"]`);
+    // Update item total display
+    function updateItemTotal(productId) {
+        const item = getItemDetails(productId);
+        if (!item) return;
 
-            totalElements.forEach(element => {
-                element.textContent = `$${total.toFixed(2)}`;
-            });
-        }
+        const total = item.price * item.quantity;
+        const totalElements = document.querySelectorAll(`.quantity-total[data-product="${productId}"]`);
+
+        totalElements.forEach(element => {
+            element.textContent = `$${total.toFixed(2)}`;
+        });
+    }
+
+    // Update button states
+    function updateButtonStates(productId, quantity) {
+        const decreaseBtns = document.querySelectorAll(
+            `.quantity-btn[data-product="${productId}"][data-action="decrease"]`);
+        const increaseBtns = document.querySelectorAll(
+            `.quantity-btn[data-product="${productId}"][data-action="increase"]`);
+
+        decreaseBtns.forEach(btn => {
+            btn.disabled = quantity <= 1;
+        });
+
+        increaseBtns.forEach(btn => {
+            btn.disabled = quantity >= 10;
+        });
+    }
+
+    // Update quantity function
+    function updateQuantity(productId, newQuantity) {
+        if (newQuantity < 1 || newQuantity > 10) return;
+
+        const item = getItemDetails(productId);
+        if (!item) return;
+
+        // Update cart data
+        item.quantity = newQuantity;
+
+        // Update input field
+        const inputs = document.querySelectorAll(`.quantity-input[data-product="${productId}"]`);
+        inputs.forEach(input => {
+            input.value = newQuantity;
+        });
 
         // Update button states
-        function updateButtonStates(productId, quantity) {
-            const decreaseBtns = document.querySelectorAll(
-                `.quantity-btn[data-product="${productId}"][data-action="decrease"]`);
-            const increaseBtns = document.querySelectorAll(
-                `.quantity-btn[data-product="${productId}"][data-action="increase"]`);
+        updateButtonStates(productId, newQuantity);
 
-            decreaseBtns.forEach(btn => {
-                btn.disabled = quantity <= 1;
-            });
+        // Update item total
+        updateItemTotal(productId);
 
-            increaseBtns.forEach(btn => {
-                btn.disabled = quantity >= 10;
-            });
+        // Update cart summary
+        updateCartSummary();
+    }
+
+    // Increase quantity
+    function increaseQuantity(productId) {
+        const item = getItemDetails(productId);
+        if (item && item.quantity < 10) {
+            updateQuantity(productId, item.quantity + 1);
         }
+    }
 
-        // Update quantity function
-        function updateQuantity(productId, newQuantity) {
-            if (newQuantity < 1 || newQuantity > 10) return;
+    // Decrease quantity
+    function decreaseQuantity(productId) {
+        const item = getItemDetails(productId);
+        if (item && item.quantity > 1) {
+            updateQuantity(productId, item.quantity - 1);
+        }
+    }
 
-            const item = getItemDetails(productId);
-            if (!item) return;
+    // Remove item from cart
+    function removeItem(productId) {
+        if (confirm('Are you sure you want to remove this item from your cart?')) {
+            // Remove from cartData
+            delete cartData[productId];
 
-            // Update cart data
-            item.quantity = newQuantity;
-
-            // Update input field
-            const inputs = document.querySelectorAll(`.quantity-input[data-product="${productId}"]`);
-            inputs.forEach(input => {
-                input.value = newQuantity;
-            });
-
-            // Update button states
-            updateButtonStates(productId, newQuantity);
-
-            // Update item total
-            updateItemTotal(productId);
+            // Remove from DOM
+            const elements = document.querySelectorAll(`[data-product-id="${productId}"]`);
+            elements.forEach(el => el.remove());
 
             // Update cart summary
             updateCartSummary();
-        }
 
-        // Increase quantity
-        function increaseQuantity(productId) {
-            const item = getItemDetails(productId);
-            if (item && item.quantity < 10) {
-                updateQuantity(productId, item.quantity + 1);
+            // Check if cart is empty
+            if (Object.keys(cartData).length === 0) {
+                // In a real app, you would refresh the page or show empty state
+                alert('Your cart is now empty!');
             }
         }
+    }
 
-        // Decrease quantity
-        function decreaseQuantity(productId) {
-            const item = getItemDetails(productId);
-            if (item && item.quantity > 1) {
-                updateQuantity(productId, item.quantity - 1);
-            }
+    // Update cart summary
+    function updateCartSummary() {
+        let subtotal = 0;
+        let totalItems = 0;
+
+        // Calculate totals from cartData
+        for (const productId in cartData) {
+            const item = cartData[productId];
+            subtotal += item.price * item.quantity;
+            totalItems += item.quantity;
         }
 
-        // Remove item from cart
-        function removeItem(productId) {
-            if (confirm('Are you sure you want to remove this item from your cart?')) {
-                // Remove from cartData
-                delete cartData[productId];
+        // Update item count
+        document.getElementById('cart-item-count').textContent = totalItems;
 
-                // Remove from DOM
-                const elements = document.querySelectorAll(`[data-product-id="${productId}"]`);
-                elements.forEach(el => el.remove());
+        // Update subtotal displays
+        document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
 
-                // Update cart summary
-                updateCartSummary();
+        // Calculate shipping, tax, and total
+        const shipping = subtotal > 100 ? 0 : 9.99;
+        const tax = subtotal * 0.08;
+        const total = subtotal + shipping + tax;
 
-                // Check if cart is empty
-                if (Object.keys(cartData).length === 0) {
-                    // In a real app, you would refresh the page or show empty state
-                    alert('Your cart is now empty!');
-                }
-            }
+        // Update shipping display
+        const shippingElement = document.getElementById('summary-shipping');
+        if (subtotal > 100) {
+            shippingElement.innerHTML = '<span class="text-green-600">FREE</span>';
+        } else {
+            shippingElement.textContent = `$${shipping.toFixed(2)}`;
         }
 
-        // Update cart summary
-        function updateCartSummary() {
-            let subtotal = 0;
-            let totalItems = 0;
+        // Update tax and total
+        document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+        document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+    }
 
-            // Calculate totals from cartData
-            for (const productId in cartData) {
-                const item = cartData[productId];
-                subtotal += item.price * item.quantity;
-                totalItems += item.quantity;
-            }
+    // Event delegation for all cart interactions
+    document.addEventListener('click', function(event) {
+        const target = event.target;
 
-            // Update item count
-            document.getElementById('cart-item-count').textContent = totalItems;
+        // Handle quantity button clicks
+        if (target.closest('.quantity-btn')) {
+            const button = target.closest('.quantity-btn');
+            const productId = parseInt(button.dataset.product);
+            const action = button.dataset.action;
 
-            // Update subtotal displays
-            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
-            document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
-
-            // Calculate shipping, tax, and total
-            const shipping = subtotal > 100 ? 0 : 9.99;
-            const tax = subtotal * 0.08;
-            const total = subtotal + shipping + tax;
-
-            // Update shipping display
-            const shippingElement = document.getElementById('summary-shipping');
-            if (subtotal > 100) {
-                shippingElement.innerHTML = '<span class="text-green-600">FREE</span>';
-            } else {
-                shippingElement.textContent = `$${shipping.toFixed(2)}`;
-            }
-
-            // Update tax and total
-            document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
-            document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
-        }
-
-        // Event delegation for all cart interactions
-        document.addEventListener('click', function(event) {
-            const target = event.target;
-
-            // Handle quantity button clicks
-            if (target.closest('.quantity-btn')) {
-                const button = target.closest('.quantity-btn');
-                const productId = parseInt(button.dataset.product);
-                const action = button.dataset.action;
-
-                if (action === 'increase') {
-                    increaseQuantity(productId);
-                } else if (action === 'decrease') {
-                    decreaseQuantity(productId);
-                }
-            }
-
-            // Handle remove button clicks
-            if (target.closest('.remove-btn')) {
-                const button = target.closest('.remove-btn');
-                const productId = parseInt(button.dataset.product);
-                removeItem(productId);
-            }
-        });
-
-        // Navigation buttons
-        document.getElementById('checkout-btn')?.addEventListener('click', function() {
-            console.log('Proceeding to checkout');
-            alert('Proceeding to checkout! (This is a demo)');
-        });
-
-        document.getElementById('continue-shopping-btn')?.addEventListener('click', function() {
-            console.log('Continuing shopping');
-            alert('Continue shopping! (This is a demo)');
-        });
-
-        document.getElementById('start-shopping-btn')?.addEventListener('click', function() {
-            console.log('Starting shopping');
-            alert('Start shopping! (This is a demo)');
-        });
-
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize all button states
-            for (const productId in cartData) {
-                const item = cartData[productId];
-                updateButtonStates(parseInt(productId), item.quantity);
-            }
-
-            // Initialize cart summary
-            updateCartSummary();
-        });
-    </script>
-@endpush
-
-@push('styles')
-    <style>
-        /* Custom styles for better UX */
-        .quantity-input {
-            -moz-appearance: textfield;
-        }
-
-        .quantity-input::-webkit-outer-spin-button,
-        .quantity-input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        /* Line clamp for product names */
-        .line-clamp-2 {
-            overflow: hidden;
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-            line-clamp: 2;
-        }
-
-        /* Responsive table adjustments */
-        @media (min-width: 768px) {
-
-            /* Ensure table fits without scrolling */
-            table {
-                table-layout: fixed;
-            }
-
-            /* Product column width */
-            table th:nth-child(1),
-            table td:nth-child(1) {
-                width: 40%;
-            }
-
-            /* Other columns */
-            table th:nth-child(2),
-            table td:nth-child(2),
-            table th:nth-child(3),
-            table td:nth-child(3),
-            table th:nth-child(4),
-            table td:nth-child(4) {
-                width: 15%;
-            }
-
-            /* Actions column */
-            table th:nth-child(5),
-            table td:nth-child(5) {
-                width: 15%;
+            if (action === 'increase') {
+                increaseQuantity(productId);
+            } else if (action === 'decrease') {
+                decreaseQuantity(productId);
             }
         }
 
-        /* Further adjustments for medium screens (768px-1024px) */
-        @media (min-width: 768px) and (max-width: 1024px) {
+        // Handle remove button clicks
+        if (target.closest('.remove-btn')) {
+            const button = target.closest('.remove-btn');
+            const productId = parseInt(button.dataset.product);
+            removeItem(productId);
+        }
+    });
 
-            table th,
-            table td {
-                padding-left: 0.75rem;
-                padding-right: 0.75rem;
-            }
+    // Navigation buttons
+    document.getElementById('checkout-btn')?.addEventListener('click', function() {
+        console.log('Proceeding to checkout');
+        alert('Proceeding to checkout! (This is a demo)');
+    });
 
-            /* Smaller image on medium screens */
-            table td:nth-child(1) .h-16 {
-                height: 3.5rem;
-                width: 3.5rem;
-            }
+    document.getElementById('continue-shopping-btn')?.addEventListener('click', function() {
+        console.log('Continuing shopping');
+        alert('Continue shopping! (This is a demo)');
+    });
 
-            /* Smaller font sizes */
-            table .text-sm {
-                font-size: 0.875rem;
-            }
+    document.getElementById('start-shopping-btn')?.addEventListener('click', function() {
+        console.log('Starting shopping');
+        alert('Start shopping! (This is a demo)');
+    });
 
-            table .text-xs {
-                font-size: 0.75rem;
-            }
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize all button states
+        for (const productId in cartData) {
+            const item = cartData[productId];
+            updateButtonStates(parseInt(productId), item.quantity);
         }
 
-        /* Smooth transitions */
-        .transition-colors {
-            transition-property: background-color, border-color, color, fill, stroke;
-            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-            transition-duration: 150ms;
+        // Initialize cart summary
+        updateCartSummary();
+    });
+</script>
+
+<style>
+    /* Custom styles for better UX */
+    .quantity-input {
+        -moz-appearance: textfield;
+    }
+
+    .quantity-input::-webkit-outer-spin-button,
+    .quantity-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Line clamp for product names */
+    .line-clamp-2 {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    /* Responsive table adjustments */
+    @media (min-width: 768px) {
+
+        /* Ensure table fits without scrolling */
+        table {
+            table-layout: fixed;
         }
 
-        /* Custom color for better contrast */
-        .bg-amber-600 {
-            background-color: #d97706;
+        /* Product column width */
+        table th:nth-child(1),
+        table td:nth-child(1) {
+            width: 40%;
         }
 
-        .hover\:bg-amber-700:hover {
-            background-color: #b45309;
+        /* Other columns */
+        table th:nth-child(2),
+        table td:nth-child(2),
+        table th:nth-child(3),
+        table td:nth-child(3),
+        table th:nth-child(4),
+        table td:nth-child(4) {
+            width: 15%;
         }
 
-        .text-amber-600 {
-            color: #d97706;
+        /* Actions column */
+        table th:nth-child(5),
+        table td:nth-child(5) {
+            width: 15%;
         }
-    </style>
-@endpush
+    }
+
+    /* Further adjustments for medium screens (768px-1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+
+        table th,
+        table td {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+
+        /* Smaller image on medium screens */
+        table td:nth-child(1) .h-16 {
+            height: 3.5rem;
+            width: 3.5rem;
+        }
+
+        /* Smaller font sizes */
+        table .text-sm {
+            font-size: 0.875rem;
+        }
+
+        table .text-xs {
+            font-size: 0.75rem;
+        }
+    }
+
+    /* Smooth transitions */
+    .transition-colors {
+        transition-property: background-color, border-color, color, fill, stroke;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 150ms;
+    }
+
+    /* Custom color for better contrast */
+    .bg-amber-600 {
+        background-color: #d97706;
+    }
+
+    .hover\:bg-amber-700:hover {
+        background-color: #b45309;
+    }
+
+    .text-amber-600 {
+        color: #d97706;
+    }
+</style>

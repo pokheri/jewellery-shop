@@ -51,21 +51,7 @@
         <div class="bg-white rounded-2xl overflow-hidden card-shadow grid grid-cols-1 sm:grid-cols-2">
 
             <!-- LEFT SECTION (hidden on mobile automatically) -->
-            <div class="hidden sm:flex bg-gray-50 p-10 items-center justify-center text-center">
-                <div>
-                    <h1 class="text-4xl mb-6 heading-font">
-                        Sign In to Your<br>
-                        <span class="gold-text">Jewellery</span><br>
-                        World
-                    </h1>
-
-                    <p class="text-gray-700 text-4xl leading-tight subtext-font">
-                        Access your wishlist,<br>
-                        orders & exclusive<br>
-                        collections.
-                    </p>
-                </div>
-            </div>
+            <x-auth.text-info :is_login="true" />
 
             <!-- RIGHT SECTION -->
             <div class="p-8 sm:p-10">
